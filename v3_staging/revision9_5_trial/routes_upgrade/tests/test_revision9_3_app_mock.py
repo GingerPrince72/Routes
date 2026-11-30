@@ -56,6 +56,9 @@ class FakeUI(ModuleType):
     def columns(self, widths, *, gap=None, **kwargs):
         return [Region() for _ in range(len(widths) if isinstance(widths, list) else widths)]
 
+    def container(self, *args, **kwargs):
+        return Region()
+
     def expander(self, *args, **kwargs):
         return Region()
 

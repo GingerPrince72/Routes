@@ -5,6 +5,7 @@ No network or real outlets databases. All Google providers are monkeypatched.
 from datetime import date
 from decimal import Decimal
 from itertools import permutations
+from pathlib import Path
 import json
 
 import pytest
@@ -198,7 +199,7 @@ def test_signature_distinguishes_precision_and_spending_levels():
 
 
 def test_94_isolated_journal_never_touches_93(tmp_path, monkeypatch):
-    monkeypatch.setenv('HOME', str(tmp_path))
+    monkeypatch.setattr(Path, 'home', lambda: tmp_path)
     monkeypatch.delenv('ROUTES_REQUEST_JOURNAL_PATH', raising=False)
     guard = CalculationJournal()
     assert guard.path.name == 'revision9_4_request_journal.db'

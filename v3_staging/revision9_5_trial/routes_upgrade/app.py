@@ -303,20 +303,30 @@ if page == 'Route Planner':
         st.caption('Search SQLite first. Google is contacted only when you click Search Google Places.')
         if st.session_state.pop('clear_outlet_query', False):
             st.session_state['outlet_query'] = ''
-        query=st.text_input('Outlet name or address',placeholder='Type Krypton or Swieqi',key='outlet_query')
-        q=query.strip().casefold()
-        local_matches=[loc for loc in locations if q and (q in (loc.get('name') or '').casefold() or q in (loc.get('address') or '').casefold())]
-        if q:
-            if local_matches:
-                st.success(f'{len(local_matches)} saved outlet(s) found. No Google request made.')
-                for loc in local_matches:
-                    c1,c2=st.columns([5,2])
-                    c1.write(f"**{loc['name']}** · {loc.get('address') or 'No address'}")
-                    c2.button('Already in route' if loc['id'] in ids else 'Add to route',key=f'add_{loc["id"]}',disabled=loc['id'] in ids,on_click=add_to_route,args=(loc['id'],))
-            else: st.info('No saved outlet matches. Search Google Places below if needed.')
-        else: st.info(f'{len(locations)} saved outlets. Type a name or address to search locally.')
+        query = st.text_input('Outlet name or address', placeholder='Type Krypton or Swieqi',
+                              key='outlet_query', type='search', live='400ms').strip()
+        with st.container(height=200, border=True):
+            if len(query) < 3:
+                st.info('Enter at least 3 characters to find saved outlets.')
+            else:
+                search_term = query.casefold()
+                local_matches = [
+                    loc for loc in locations
+                    if search_term in (loc.get('name') or '').casefold()
+                    or search_term in (loc.get('address') or '').casefold()
+                ]
+                if local_matches:
+                    st.success(f'{len(local_matches)} saved outlet(s) found. No Google request made.')
+                    for loc in local_matches:
+                        c1, c2 = st.columns([5, 2])
+                        c1.write(f"**{loc['name']}** · {loc.get('address') or 'No address'}")
+                        c2.button('Already in route' if loc['id'] in ids else 'Add to route',
+                                  key=f'add_{loc["id"]}', disabled=loc['id'] in ids,
+                                  on_click=add_to_route, args=(loc['id'],))
+                else:
+                    st.info('No saved outlet matches. Search Google Places below if needed.')
         with st.expander('Search Google Places (may incur API charges)',expanded=False):
-            if st.button('Search Google Places',disabled=not q):
+            if st.button('Search Google Places',disabled=not query):
                 try:
                     st.session_state.places_matches=search_place(query)
                     st.session_state.places_query=query
