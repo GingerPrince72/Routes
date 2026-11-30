@@ -48,5 +48,7 @@ At the end of each substantial task, update a repository handover file (use the 
 
 Keep the handover concise and current. This is the cross-device source of truth for resuming work, not a substitute for inspecting the repository.
 
+At the end of every substantial development session, update `HANDOVER.md` and synchronise it to the root of the main branch on GitHub. Commit only the handover for this purpose unless other changes are explicitly authorised; preserve unrelated work and never force-push or merge unfinished code.
+
 ## Final report
 Summarise the outcome, changed files, verification evidence, remaining limitations and any decisions made without explicit guidance. Be direct. Never present an assumption as a verified fact.
