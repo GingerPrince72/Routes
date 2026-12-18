@@ -1,5 +1,10 @@
 # Routes repository handover
 
+## Integrated Test offline suite — 18 December 2026
+
+- Local branch `codex/integrated-test-baseline` now includes test-only fix commit `8f717ff`. The earlier seven failures were outdated UI controls, mocks and verification setup; the full offline suite passed 139 tests and 4 subtests with 3 OR-Tools warnings. The original fake UI test was replaced by a durable journal regression; the real UI calculation and refresh remain covered separately. No live application code or data was changed.
+
+
 ## Integrated Test source baseline — 18 December 2026
 
 - Local branch `codex/integrated-test-baseline`, commit `a41198c`, records Integrated Test source, tests, launchers and a private-data ignore file. It has not been pushed or merged. Existing unrelated changes remain uncommitted.
