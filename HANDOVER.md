@@ -1,5 +1,12 @@
 # Routes repository handover
 
+## Integrated Test backup — 18 December 2026
+
+- A separate timestamped archive in Dellboy Backups contains the Integrated Test application, launchers, a SQLite online snapshot of the outlet database and a separate snapshot of the request journal. Existing backups were preserved. Secrets, private runtime and large models are excluded; credentials and models require separate recovery.
+- ZIP integrity and both SQLite integrity checks passed on extracted isolated copies. A separate local SHA-256 manifest records hashes for the archive and its 96 entries. A full application startup was not tested. Database and journal snapshots were sequential, not an atomic transaction.
+- The archive was uploaded to the owner's unshared Google Drive; the remote SHA-256 matched the local archive.
+
+
 Audit date: 2026-11-30. Scope: initial offline repository audit; no application functionality was changed and no Google API requests were made. Findings describe the checked-out source, not a verified live deployment.
 
 ## Current status and entry points
