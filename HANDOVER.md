@@ -1,5 +1,11 @@
 # Routes repository handover
 
+## Integrated Test source baseline — 18 December 2026
+
+- Local branch `codex/integrated-test-baseline`, commit `a41198c`, records Integrated Test source, tests, launchers and a private-data ignore file. It has not been pushed or merged. Existing unrelated changes remain uncommitted.
+- Offline suite with temporary database and network blocking: 132 passed, 7 failed, 4 subtests passed; investigate failures before calling it green. No live application changes or paid requests were made.
+
+
 ## Integrated Test backup — 18 December 2026
 
 - A separate timestamped archive in Dellboy Backups contains the Integrated Test application, launchers, a SQLite online snapshot of the outlet database and a separate snapshot of the request journal. Existing backups were preserved. Secrets, private runtime and large models are excluded; credentials and models require separate recovery.
