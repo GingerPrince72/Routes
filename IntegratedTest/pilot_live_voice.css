@@ -1,0 +1,11 @@
+section { display: grid; gap: .45rem; }
+.voice-mic { width: fit-content; min-width: 5rem; color: white; background: #ad2027; border: 1px solid transparent; border-radius: .5rem; padding: .5rem 1rem; font: inherit; font-weight: 600; }
+.voice-mic[aria-pressed=true] { background: #17653b; }
+.voice-mic:not(:disabled) { cursor: pointer; }
+.voice-mic:disabled { opacity: .65; }
+.voice-mic:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+textarea { width: 100%; color: var(--st-text-color); background: var(--st-secondary-background-color); border: 1px solid var(--st-border-color, #8996a8); border-radius: .45rem; padding: .5rem; font: inherit; }
+p { margin: 0; }
+
+#voice-details:not([hidden]) { display: grid; gap: .45rem; min-width: 0; }
+#voice-transcript { box-sizing: border-box; max-width: 100%; }

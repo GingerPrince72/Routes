@@ -1,0 +1,15 @@
+.location-button {
+  background: var(--st-secondary-background-color, #fff);
+  color: var(--st-text-color, #222);
+  border: 1px solid var(--st-border-color, #90949a);
+  border-radius: .5rem;
+  padding: .4rem .8rem;
+  min-height: 44px;
+  max-width: 100%;
+  font: inherit;
+  cursor: pointer;
+}
+.location-button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.location-button:disabled { opacity: .7; cursor: wait; }
+.location-status { margin-inline-start: .45rem; }
+.location-status:empty { display: none; }

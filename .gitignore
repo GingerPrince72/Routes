@@ -1,0 +1,14 @@
+# Dellboy private Routes data, TLS keys, models, and rolling backup
+/.routes-local/
+/IntegratedTest/**/__pycache__/
+/IntegratedTest/**/.pytest_cache/
+/IntegratedTest/*.db
+/IntegratedTest/*.sqlite3*
+
+# Private backups and local credentials
+/Backups/
+.env
+.env.*
+/IntegratedTest/**/*.db
+/IntegratedTest/**/*.sqlite
+/IntegratedTest/**/*.sqlite3

@@ -1,0 +1,9 @@
+<section aria-label="Routes voice chat">
+  <button type="button" class="voice-mic" aria-pressed="false" aria-expanded="false" aria-controls="voice-details" aria-describedby="voice-status" disabled>Chat</button>
+  <div id="voice-details" hidden>
+    <p id="voice-help">Pause between outlet names. Say <strong>Stop</strong> when you're finished to see the matches. Tap Chat again to add more to the same draft. Cancelling leaves the recorded draft in place.</p>
+    <label for="voice-transcript">Heard (edit and press Enter to correct)</label>
+    <textarea id="voice-transcript" rows="3" maxlength="2400" aria-describedby="voice-help" placeholder="Your request appears here."></textarea>
+  </div>
+  <p class="voice-status" id="voice-status" role="status">Chat is off.</p>
+</section>
