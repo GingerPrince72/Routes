@@ -12,6 +12,7 @@ from unittest.mock import Mock, patch
 
 import database
 import google_maps
+from malta_postcode import format_address_postcodes
 
 
 class SearchTests(unittest.TestCase):
@@ -72,11 +73,18 @@ class DatabaseTests(unittest.TestCase):
         tree = ast.parse((Path(__file__).resolve().parents[1] / 'app.py').read_text(encoding='utf-8'))
         func = next(node for node in tree.body if isinstance(node, ast.FunctionDef)
                     and node.name == 'save_google_result_to_route')
-        module = ast.fix_missing_locations(ast.Module(body=[func], type_ignores=[]))
+        validate = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == 'valid_google_result')
+        module = ast.fix_missing_locations(ast.Module(body=[validate, func], type_ignores=[]))
         scope = {'DB_PATH': database.DB_PATH, 'closing': closing, 'sqlite3': sqlite3,
-                 'json': json, 'math': math, 'st': self.st}
+                 'json': json, 'math': math, 'st': self.st,
+                 'format_address_postcodes': format_address_postcodes,
+                 'append_active_route': database.append_active_route}
         exec(compile(module, '<isolated-save-test>', 'exec'), scope)
-        self.save = scope['save_google_result_to_route']
+        save = scope['save_google_result_to_route']
+        def verified_save(place, *args, **kwargs):
+            self.st.session_state['verified'] = (place['address'], [place])
+            return save(place, *args, verification_key='verified', query=place['address'], **kwargs)
+        self.save = verified_save
 
     def tearDown(self):
         database.DB_PATH = self.old_path

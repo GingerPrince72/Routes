@@ -113,6 +113,7 @@ def test_stale_stop_form_retains_changes_made_by_another_tab(route_db):
     route_db.append_active_route([1, 2])
     page = AppTest.from_file(Path(__file__).resolve().parents[1] / 'app.py', default_timeout=15).run()
     assert not page.exception, page.exception
+    page.button(key='r96_open_stop_editor').click().run()
     page.selectbox(key='compact_selected_stop').set_value(1)
     page.radio(key='compact_stop_action').set_value('Remove from route')
     route_db.append_active_route([3])

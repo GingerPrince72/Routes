@@ -7,6 +7,7 @@ from pathlib import Path
 from streamlit.testing.v1 import AppTest
 import database
 import google_maps
+import integrated_matrix
 from route_departure import MALTA
 
 APP = Path(__file__).resolve().parents[1] / 'app.py'
@@ -36,7 +37,7 @@ def test_release_traverses_real_ui_and_guard_without_http(monkeypatch, tmp_path)
         calls.append(len(stops))
         return [[0 if a == b else 9 for b in range(len(stops))] for a in range(len(stops))]
 
-    monkeypatch.setattr(google_maps, 'route_matrix', matrix)
+    monkeypatch.setattr(integrated_matrix, 'trial_route_matrix', matrix)
     test = AppTest.from_file(APP).run(timeout=25)
     assert not test.exception
     assert not any(b.label=='Calculate optimised route' for b in test.button)
@@ -64,12 +65,12 @@ def test_release_traverses_real_ui_and_guard_without_http(monkeypatch, tmp_path)
     test.button(key='new_route_top').click().run(timeout=25)
     test.button(key='r96_open').click().run(timeout=25)
     assert not test.exception
-    assert test.selectbox(key='saved_route_choice').options == ['Before change']
-    test.button(key='r96_delete').click().run(timeout=25)
-    assert not any(w.label == 'Saved route' for w in test.selectbox)
-    assert test.button(key='r96_save_clear').label == 'Save and delete'
-    assert test.button(key='r96_clear_only').label == 'Delete without saving'
-    assert database.get_setting('active_route_ids') == '[1,2]'
+    saved = next(r for r in __import__('saved_routes').list_routes() if r['name'] == 'Before change')
+    assert test.button(key=f"open_saved_route_{saved['id']}")
+    test.button(key='r96_back_from_load').click().run(timeout=25)
+    test.button(key='r96_start_new').click().run(timeout=25)
+    assert test.button(key='r96_clear_only')
+    assert database.active_route_snapshot()[1] == (1, 2)
 
 
 def test_upload_dropdown_only_saved_matching_options(monkeypatch,tmp_path):
@@ -83,10 +84,11 @@ def test_upload_dropdown_only_saved_matching_options(monkeypatch,tmp_path):
     test=AppTest.from_file(APP)
     test.session_state['pilot_bulk']=('browser-upload',('Harbour Pharmacy','Not found 123999'), 'upload')
     test.run(timeout=25)
+    test.button(key='route_tool_import').click().run(timeout=25)
     assert not test.exception
     choice=test.selectbox(key='pilot_choice_browser-upload_0')
     assert choice.options==['Harbour Pharmacy | Gzira','Harbour Pharmacy | Sliema']
     assert choice.value is None
-    assert not test.selectbox(key='pilot_choice_browser-upload_1').options
+    assert not any(w.key == 'pilot_choice_browser-upload_1' for w in test.selectbox)
     assert test.text_input(key='pilot_line_browser-upload_0').value=='Harbour Pharmacy'
     assert test.button(key='pilot_add_selected').disabled
